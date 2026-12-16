@@ -6,3 +6,7 @@ node_modules/
 credentials.json
 *.cookie
 cookies*.json
+storageState.json
+user_data/
+screenshots/
+.legacy-test/

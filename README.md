@@ -2,11 +2,13 @@
 
 Công cụ hỗ trợ Shopee cho tài khoản của chính chủ sở hữu: nhắc điểm danh nhận xu mỗi ngày qua **Telegram**, nghiên cứu tính khả thi mở rộng (game lấy xu, quản lý bán hàng seller).
 
-> Trạng thái 16/12/2026: đang nghiên cứu. Chưa tự nhận xu, không lưu cookie/token/mật khẩu Shopee ở bất kỳ đâu trong repo này.
+> Trạng thái 16/12/2026: đang nghiên cứu. Trang điểm danh web đã kiểm chứng thật (nhận 100 xu, số dư 0 → 100); Worker hiện chỉ nhắc việc, chưa tự nhận xu. Không lưu cookie/token/mật khẩu Shopee ở bất kỳ đâu trong repo này.
 
 ## Tài liệu
 - [docs/refer.md](docs/refer.md) — khảo sát các repo GitHub liên quan tới Shopee (điểm danh/xu, game, seller/Open Platform, affiliate, scraper) và đánh giá khả thi.
 - [docs/checkin-vn.md](docs/checkin-vn.md) — đào sâu điểm danh xu Shopee VN: vì sao chưa có repo sẵn dùng, các hướng triển khai và rủi ro.
+- [docs/legacy-review.md](docs/legacy-review.md) — rà soát code Playwright cũ của Walter: phần dùng lại được, lỗi khiến nó chưa ổn, phần nên bỏ.
+- [docs/dom-selectors.md](docs/dom-selectors.md) — selector trang điểm danh ghi từ lần bấm thật 16/12/2026: nút nhận xu, trạng thái đã nhận, số dư.
 
 ## Worker nhắc việc qua Telegram
 `worker/` là Cloudflare Worker chạy cron **08:00 giờ Việt Nam** mỗi ngày (01:00 UTC), gửi tin nhắn Telegram nhắc mở Shopee > Săn Xu Mỗi Ngày. Worker không gọi API Shopee và không giữ credential Shopee.
