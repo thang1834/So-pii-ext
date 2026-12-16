@@ -18,7 +18,12 @@ nút đổi text + số dư tăng, báo Telegram. Gặp captcha/xác minh/B04/B0
   nếu VPS tắt lúc 08:00, trễ ngẫu nhiên tối đa 2 phút.
 
 ## Cài trên VPS
+Một lệnh (giữ nguyên `.env`/`data/` cũ nếu chạy lại, token Telegram truyền
+qua biến môi trường, không in ra):
 ```bash
+TELEGRAM_BOT_TOKEN=... TELEGRAM_CHAT_ID=... bash install.sh
+```
+Hoặc làm tay:
 git clone https://github.com/thang1834/So-pii-ext.git /opt/so-pii-ext
 cd /opt/so-pii-ext/vps
 cp .env.example .env   # điền TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
