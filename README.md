@@ -1,0 +1,29 @@
+# So-pii-ext
+
+Công cụ hỗ trợ Shopee cho tài khoản của chính chủ sở hữu: nhắc điểm danh nhận xu mỗi ngày qua **Telegram**, nghiên cứu tính khả thi mở rộng (game lấy xu, quản lý bán hàng seller).
+
+> Trạng thái 16/12/2026: đang nghiên cứu. Chưa tự nhận xu, không lưu cookie/token/mật khẩu Shopee ở bất kỳ đâu trong repo này.
+
+## Tài liệu
+- [docs/refer.md](docs/refer.md) — khảo sát các repo GitHub liên quan tới Shopee (điểm danh/xu, game, seller/Open Platform, affiliate, scraper) và đánh giá khả thi.
+- [docs/checkin-vn.md](docs/checkin-vn.md) — đào sâu điểm danh xu Shopee VN: vì sao chưa có repo sẵn dùng, các hướng triển khai và rủi ro.
+
+## Worker nhắc việc qua Telegram
+`worker/` là Cloudflare Worker chạy cron **08:00 giờ Việt Nam** mỗi ngày (01:00 UTC), gửi tin nhắn Telegram nhắc mở Shopee > Săn Xu Mỗi Ngày. Worker không gọi API Shopee và không giữ credential Shopee.
+
+### Cài đặt
+1. Tạo bot với [@BotFather](https://t.me/BotFather) (`/newbot`), lấy bot token. **Không dán token vào chat/repo.**
+2. Nhắn một tin cho bot, rồi lấy `chat.id` của bạn (ví dụ qua `https://api.telegram.org/bot<TOKEN>/getUpdates` trên máy của bạn).
+3. Đặt secret cho Worker:
+   ```bash
+   cd worker
+   npx wrangler secret put TELEGRAM_BOT_TOKEN
+   npx wrangler secret put TELEGRAM_CHAT_ID
+   npx wrangler deploy
+   ```
+4. Kiểm tra: `node test/index.test.mjs` (test mock, không gửi Telegram thật).
+
+## Nguyên tắc
+- Không trích/lưu token đăng nhập Shopee, không né captcha/OTP/chống gian lận.
+- Shopee có thể ghi nhận công cụ tự động là bất thường (lỗi B05) — mọi hướng tự động hoá đều phải cân nhắc rủi ro tài khoản/xu trước khi làm.
+- Quản lý bán hàng, nếu làm, đi qua Shopee Open Platform API chính thức.
