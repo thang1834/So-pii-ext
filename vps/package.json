@@ -1,0 +1,15 @@
+{
+  "name": "so-pii-ext-vps",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "claim": "node checkin.mjs",
+    "check": "node checkin.mjs --check",
+    "login": "node checkin.mjs --login",
+    "test": "node test/detect.test.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

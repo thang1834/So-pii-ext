@@ -1,0 +1,24 @@
+services:
+  checkin:
+    build: .
+    image: so-pii-ext-vps
+    env_file: .env
+    volumes:
+      - ./data:/data
+    # Headed Chromium under Xvfb; one short run per day via systemd timer.
+    restart: "no"
+  # Manual first login / verification through the browser:
+  #   docker compose --profile login run --rm --service-ports login
+  # then open http://<vps>:6080/vnc.html (bind/SSH-tunnel it, do not expose
+  # publicly without a password/firewall).
+  login:
+    build: .
+    image: so-pii-ext-vps
+    profiles: ["login"]
+    env_file: .env
+    volumes:
+      - ./data:/data
+    ports:
+      - "127.0.0.1:6080:6080"
+    entrypoint: ["dumb-init", "--", "bash", "-lc",
+      "Xvfb :99 -screen 0 1366x900x24 & x11vnc -display :99 -forever -shared -nopw -bg -quiet && websockify --web=/usr/share/novnc 6080 localhost:5900 & sleep 2 && node checkin.mjs --login"]
