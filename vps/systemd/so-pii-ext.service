@@ -1,0 +1,10 @@
+[Unit]
+Description=So-pii-ext daily Shopee coin check-in (headed Chromium under Xvfb)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/so-pii-ext/vps
+ExecStart=/usr/bin/docker compose run --rm checkin
+TimeoutStartSec=300
