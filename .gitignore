@@ -10,3 +10,7 @@ storageState.json
 user_data/
 screenshots/
 .legacy-test/
+
+vps/.env
+vps/data/
+vps/node_modules/
