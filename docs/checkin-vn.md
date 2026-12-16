@@ -57,11 +57,14 @@ datacenter vẫn bất thường. Máy/trình duyệt của chính người dùn
 | D. Worker/VPS gọi API bằng cookie/token lưu secret | Lưu phiên Shopee trên server, gọi endpoint điểm danh | Thấp, chưa chứng minh được cho VN | Lộ secret = lộ tài khoản; token gắn IP/UA; B05/khoá cao nhất |
 | E. Tự động hoá trên điện thoại (app thật) | Macro/accessibility trên máy Android của Walter | Trung bình về kỹ thuật | Dễ bị ghi nhận công cụ bất thường trên thiết bị (đúng mô tả B05); máy phải luôn sẵn sàng |
 
-## 5. Những điều chưa biết, cần kiểm chứng an toàn trước khi code tiếp
-1. Đăng nhập shopee.vn trên web máy tính có thấy mục điểm danh/Săn Xu Mỗi Ngày không,
-   hay chỉ có trong app? (Walter tự xem bằng tài khoản của mình, không cần công cụ gì.)
-2. Mức xu/ngày và chuỗi 7 ngày trên chính tài khoản của Walter là bao nhiêu
-   (có chương trình đặc biệt nào lớn hơn 100–200 không)?
+## 5. Kiểm chứng thực tế 16/12/2026 và điều còn chưa biết
+1. **Đã kiểm chứng:** trang `https://shopee.vn/shopee-coins/?scenario=1` còn hoạt động sau
+   đăng nhập web; nút "Nhận ngay 100 xu" khả dụng, không B04/B05 khi chỉ quan sát.
+   Chưa đăng nhập thì bị chuyển sang `/verify/traffic/error`; đăng nhập từ trình duyệt cloud
+   phải qua xác minh email (IVS) + captcha trượt + OTP do Walter tự xử lý.
+   Chi tiết: [legacy-review.md](legacy-review.md).
+2. **Đã kiểm chứng trên tài khoản của Walter:** chuỗi 7 ngày đều +100 xu/ngày
+   (ngày 7 cũng +100, không phải 200 như một số mô tả chung); số dư lúc quan sát là 0.
 3. Deep link mở thẳng trang Săn Xu trong app từ Telegram có hoạt động không
    (để tin nhắn nhắc việc bấm một phát tới đúng chỗ)?
 4. Nếu thử hướng B/C: chỉ 1 tài khoản của Walter, dừng ngay khi gặp captcha/OTP/B05,
