@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "So-pii-ext — Tự động điểm danh Shopee Xu",
+  "version": "0.2.0",
+  "description": "Tự động điểm danh Shopee Xu mỗi ngày trong trình duyệt của chính chủ tài khoản: mở trang xu, bấm Nhận ngay một lần, kiểm chứng số dư. Dừng khi gặp captcha/xác minh/B05. Không lưu mật khẩu/cookie.",
+  "permissions": ["alarms", "notifications", "storage"],
+  "host_permissions": ["https://shopee.vn/shopee-coins/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "So-pii-ext" },
+  "content_scripts": [
+    {
+      "matches": ["https://shopee.vn/shopee-coins/*"],
+      "js": ["detect.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

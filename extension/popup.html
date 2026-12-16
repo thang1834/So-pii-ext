@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: system-ui, sans-serif; width: 290px; margin: 0; padding: 14px; }
+    h1 { font-size: 15px; margin: 0 0 8px; }
+    p { font-size: 13px; margin: 4px 0; color: #333; }
+    button { width: 100%; margin-top: 10px; padding: 10px; border: 0; border-radius: 8px;
+             background: #ee4d2d; color: #fff; font-size: 14px; cursor: pointer; }
+    button.secondary { background: #f3f4f6; color: #111; }
+    .note { color: #666; font-size: 12px; }
+    label { display: flex; gap: 8px; align-items: center; font-size: 13px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>🪙 So-pii-ext</h1>
+  <p id="status">Chưa thấy trạng thái. Mở trang xu một lần để extension ghi nhận.</p>
+  <p id="balance"></p>
+  <label><input type="checkbox" id="auto" checked> Tự động điểm danh mỗi ngày 08:00</label>
+  <button id="run">Nhận xu ngay bây giờ</button>
+  <button id="open" class="secondary">Mở trang điểm danh Shopee</button>
+  <p class="note">Chạy trong phiên đăng nhập sẵn của bạn, mỗi ngày bấm đúng một lần, dừng khi gặp captcha/xác minh/B05. Không lưu mật khẩu/cookie.</p>
+  <script src="popup.js"></script>
+</body>
+</html>
