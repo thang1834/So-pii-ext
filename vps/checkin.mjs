@@ -130,7 +130,14 @@ try {
     process.exit(2);
   }
 
+  // Page can still be loading at midnight reset (verified 2026-12-18
+  // 00:05: loading dots misread as verify). Poll up to ~40s for a known
+  // state before declaring a blocker.
   let { state, blocker } = await readPage(page);
+  for (let i = 0; i < 8 && state.status === "unknown"; i++) {
+    await page.waitForTimeout(5000);
+    ({ state, blocker } = await readPage(page));
+  }
   console.log("Before:", JSON.stringify(state), "blocker:", blocker);
 
   if (blocker) {
