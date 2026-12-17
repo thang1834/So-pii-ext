@@ -66,3 +66,13 @@ journalctl -u so-pii-ext.service -n 50 --no-pager
 ```bash
 node test/detect.test.mjs
 ```
+
+
+## Native mode (verified 2026-12-17)
+On the Bá Nin VPS, Shopee ignored Playwright clicks and blocked
+automation-controlled login, but plain Chromium + a real X11 mouse click
+(xdotool) on a manually-logged-in profile claimed successfully
+(balance 100 -> 200). `native-checkin.sh` implements this: read-only
+pre-check, one X11 click located by `find-button.py` from a screenshot,
+then read-only verification. Requires xdotool, imagemagick, python3-PIL.
+First login stays manual via VNC in plain Chromium.

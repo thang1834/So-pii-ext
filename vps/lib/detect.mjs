@@ -5,14 +5,18 @@ export function normalize(text) {
   return String(text || "").replace(/\s+/g, " ").trim();
 }
 
-export function detectState(buttonTexts, balanceText) {
+export function detectState(buttonTexts, balanceText, pageText = "") {
   const texts = (buttonTexts || []).map(normalize);
   const balanceRaw = normalize(balanceText).replace(/[.,\s]/g, "");
   const balance = /^\d+$/.test(balanceRaw) ? Number(balanceRaw) : null;
   for (const text of texts) {
-    const claimed = text.match(/^Quay lại vào ngày mai để nhận (\d+) xu$/);
+    const claimed = text.match(/^Quay lại vào ngày mai để nhận\s+(\d+)\s+xu$/s);
     if (claimed) return { status: "claimed", amount: Number(claimed[1]), balance };
   }
+  // After claiming, the label may no longer be a <button> (verified
+  // 2026-12-17: balance 200, label wrapped, not in button texts).
+  const claimedPage = normalize(pageText).match(/Quay lại vào ngày mai để nhận\s+(\d+)\s+xu/);
+  if (claimedPage) return { status: "claimed", amount: Number(claimedPage[1]), balance };
   for (const text of texts) {
     const claimable = text.match(/^Nhận ngay (\d+) xu$/);
     if (claimable) return { status: "claimable", amount: Number(claimable[1]), balance };

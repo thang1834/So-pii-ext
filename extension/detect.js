@@ -16,7 +16,7 @@
     const balance = /^\d+$/.test(balanceRaw) ? Number(balanceRaw) : null;
 
     for (const text of texts) {
-      const claimed = text.match(/^Quay lại vào ngày mai để nhận (\d+) xu$/);
+      const claimed = text.match(/^Quay lại vào ngày mai để nhận\s+(\d+)\s+xu$/s);
       if (claimed) {
         return { status: "claimed", amount: Number(claimed[1]), balance };
       }

@@ -72,7 +72,7 @@ async function readPage(page) {
     ? await balanceEl.innerText().catch(() => null) : null;
   const bodyText = await page.locator("body").innerText().catch(() => "");
   return {
-    state: detectState(texts, balanceText),
+    state: detectState(texts, balanceText, bodyText),
     blocker: detectBlocker(bodyText, page.url()),
     texts,
   };
